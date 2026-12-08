@@ -34,6 +34,30 @@ try {
  const saved=await PDFDocument.load(await fs.readFile(await download.path()));
  assert.equal(saved.getPageCount(),2);
  console.log('PDF export verified: 2 pages');
+ // Rotate all pages, undo, redo, and inspect downloaded PDF bytes.
+ const undo=page.getByRole('button',{name:'Deshacer',exact:true});
+ const redo=page.getByRole('button',{name:'Rehacer',exact:true});
+ const railSearch=page.getByTestId('studio-tool-search');
+ await railSearch.fill('rotate-pdf');
+ await page.getByTestId('tool-item-rotate-pdf').first().click();
+ await page.getByRole('button',{name:'90° a la derecha',exact:true}).click();
+ await page.getByRole('button',{name:'Aplicar cambios',exact:true}).click();
+ await undo.waitFor();
+ await page.waitForFunction(()=>!document.querySelector('button[aria-label="Deshacer"]')?.disabled,{},{timeout:90000});
+ const save=async()=>{
+   const p=page.waitForEvent('download',{timeout:60000});
+   await page.getByRole('button',{name:'Guardar PDF',exact:true}).click();
+   const d=await p;
+   return PDFDocument.load(await fs.readFile(await d.path()));
+ };
+ const angles=pdf=>pdf.getPages().map(p=>p.getRotation().angle);
+ assert.deepEqual(angles(await save()),[90,90]);
+ await undo.click();
+ assert.deepEqual(angles(await save()),[0,0]);
+ await redo.click();
+ assert.deepEqual(angles(await save()),[90,90]);
+ await page.screenshot({path:output+'/05-studio-rotacion.png'});
+ console.log('Verified actual page rotations, undo and redo in exported PDFs.');
  await context.close();
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
  await mobile.goto(base+'/es/',{waitUntil:'domcontentloaded'});

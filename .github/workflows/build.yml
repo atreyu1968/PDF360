@@ -17,6 +17,7 @@ jobs:
           node --check scripts/brand.mjs
           node --check scripts/dashboard.mjs
           node --check scripts/studio.mjs
+          node --check scripts/studio-safety.mjs
           node --check scripts/icons.mjs
           node --check tests/browser.mjs
           sh -n scripts/smoke.sh
