@@ -32,3 +32,7 @@ Configurar en Coolify, antes de construir la imagen: GOOGLE_OAUTH_CLIENT_ID, GOO
 6. Verificar apertura, devolución y copia con archivos ficticios. El despliegue de prueba y publicación Marketplace requieren cuenta y acciones del administrador. El manifiesto de Apps Script y su código están preparados, no instalados.
 
 Referencias: https://developers.google.com/workspace/add-ons/drive/building-drive-interfaces ; https://developers.google.com/workspace/add-ons/concepts/workspace-scopes ; https://developers.google.com/workspace/drive/picker/guides/web-picker.
+
+## Paquetes independientes
+
+El workflow PDF360 extension packages construye dos ZIP (Chrome/Edge y Google Drive) y SHA256SUMS. Descárguelos desde el apartado Actions de esta rama. También pueden generarse con `sh scripts/package-extensions.sh` (zip, unzip y sha256sum). Los paquetes no están firmados ni publicados en las tiendas. [Configuración de Google Cloud](GOOGLE-CLOUD.md).

@@ -1,0 +1,2 @@
+# PDF360 para Google Drive
+Código Apps Script de instalación de prueba. Copie Code.gs y appsscript.json a un proyecto Apps Script propio, adapte el dominio HTTPS a su instalación y configure el proyecto Google Cloud y el consentimiento. No contiene credenciales. Solicita únicamente metadatos de los elementos seleccionados; la autorización de lectura/escritura se realiza en PDF360 con drive.file. Consulte docs/GOOGLE-CLOUD.md y docs/INTEGRATIONS.md del repositorio. Requiere autorización y pruebas reales antes de Marketplace.
