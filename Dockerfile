@@ -6,9 +6,9 @@ COPY UPSTREAM.lock /overlay/UPSTREAM.lock
 RUN git init . && git remote add origin https://github.com/PDFCraftTool/pdfcraft.git && git fetch --depth=1 origin "$(cat /overlay/UPSTREAM.lock)" && git checkout --detach FETCH_HEAD && test "$(git rev-parse HEAD)" = "$(cat /overlay/UPSTREAM.lock)"
 COPY . /overlay/
 ARG SITE_URL=https://pdf360.redfp360.net
-ARG APP_VERSION=0.4.0
+ARG APP_VERSION=0.5.0
 ENV DISABLE_UPDATE_CHECK=true DOCKER_BUILD=true BASE_PATH=""
-RUN node /overlay/scripts/brand.mjs /app "$SITE_URL" && node /overlay/scripts/dashboard.mjs /app && node /overlay/scripts/icons.mjs /app/public && node /overlay/scripts/studio.mjs /app && node /overlay/scripts/studio-safety.mjs /app && node /overlay/scripts/conversion.mjs /app && mkdir -p /source && tar --exclude=.git -czf /source/pdf360-source.tar.gz -C / app overlay
+RUN node /overlay/scripts/brand.mjs /app "$SITE_URL" && node /overlay/scripts/dashboard.mjs /app && node /overlay/scripts/icons.mjs /app/public && node /overlay/scripts/studio.mjs /app && node /overlay/scripts/studio-safety.mjs /app && node /overlay/scripts/conversion.mjs /app && node /overlay/scripts/security.mjs /app && mkdir -p /source && tar --exclude=.git -czf /source/pdf360-source.tar.gz -C / app overlay
 RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts
 RUN --mount=type=cache,target=/root/.npm --mount=type=cache,target=/app/.next/cache npm run build
 RUN test -s out/index.html && test -s out/es/index.html
