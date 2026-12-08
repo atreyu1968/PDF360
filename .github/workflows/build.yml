@@ -18,6 +18,8 @@ jobs:
           node --check scripts/dashboard.mjs
           node --check scripts/studio.mjs
           node --check scripts/studio-safety.mjs
+          node --check scripts/conversion.mjs
+          node --check tests/conversion.mjs
           node --check scripts/icons.mjs
           node --check tests/browser.mjs
           sh -n scripts/smoke.sh
@@ -36,13 +38,15 @@ jobs:
       - name: Test PDF processors
         run: |
           docker build --target builder -t pdf360:builder .
-          docker run --rm pdf360:builder npm test -- src/__tests__/lib/pdf/merge.test.ts src/__tests__/lib/pdf/split.test.ts
+          docker run --rm pdf360:builder npm test -- src/__tests__/lib/pdf/merge.test.ts src/__tests__/lib/pdf/split.test.ts src/__tests__/lib/pdf/ocr.test.ts
       - name: Install browser test dependencies
         run: |
-          npm install --prefix tests --no-audit --no-fund playwright@1.56.1 pdf-lib@1.17.1
+          npm install --prefix tests --no-audit --no-fund playwright@1.56.1 pdf-lib@1.17.1 jszip@3.10.1
           tests/node_modules/.bin/playwright install --with-deps chromium
       - name: Browser functional tests
         run: node tests/browser.mjs
+      - name: Word round-trip conversion tests
+        run: node tests/conversion.mjs
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -2,7 +2,7 @@
 
 Herramientas PDF profesionales para uso personal, educativo y profesional. Proyecto web autohospedado, en castellano.
 
-## Estado: 0.3.0 preliminar
+## Estado: 0.4.0 preliminar
 
 Integración reproducible del motor [PDFCraft Tool](https://github.com/PDFCraftTool/pdfcraft), fijado en UPSTREAM.lock. El Dockerfile obtiene la revisión exacta y aplica una primera capa de marca PDF360, idioma español inicial, colores y favicon. No es aún una versión probada ni desplegada. El código original no se ha copiado íntegramente al repositorio.
 
@@ -13,6 +13,10 @@ Consultar [manual de despliegue en Coolify y Docker](docs/DEPLOY.md). Puerto int
 ## Editor Studio
 
 [Adaptación y pruebas de Studio](docs/STUDIO.md). La versión 0.3.0 añade la traducción inicial de los controles y pruebas de importación, representación y exportación de un PDF de dos páginas en Chromium.
+
+## Conversiones y OCR
+
+[Adaptación y pruebas de conversión](docs/CONVERSION.md). OCR en español por defecto y prueba de ida y vuelta Word/PDF preparada.
 
 ## Verificación
 
