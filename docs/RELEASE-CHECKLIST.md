@@ -23,3 +23,6 @@
 | Despliegue | Verificar dominio, TLS, políticas de acceso, aislamiento de puerto 8787 y copia de configuración. |
 
 No declarar v1.0.0 estable hasta verificar la revisión candidata y documentar las limitaciones que permanezcan. Una prueba unitaria o de navegador no es una certificación normativa. Evitar datos reales durante la aceptación.
+
+## Incidencias posteriores
+La revisión ac8e54e superó Office y OCR (48176214617). Las revisiones siguientes superaron integración Docker pero fallaron intermitentemente al habilitar el botón de conversión de Office. Se añade espera explícita de hidratación React en el selector de archivos de las pruebas, como hipótesis de corrección; requiere confirmación por CI. No se elimina ninguna prueba ni se considera resuelta todavía.
