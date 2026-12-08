@@ -1,0 +1,5 @@
+# PDF360 móvil y escáner v0.6.0
+
+Ruta /es/scan/. La captura emplea el selector de archivos nativo con capture=environment; en equipos sin soporte se abre el selector normal. No se abre un vídeo de cámara continuo, ni se cambian las cabeceras de permisos. Se permite elegir imágenes, ordenarlas, girarlas, eliminarlas, aplicar escala de grises y exportar PDF A4 o proporcional. Hasta 30 páginas, 25 MB por imagen, reducción a 2400 píxeles por lado mayor. No se garantiza soporte HEIC, detección de bordes o corrección de perspectiva. Las imágenes se mantienen temporalmente en memoria; cerrar la pestaña puede perderlas. El OCR se realiza en su herramienta después de descargar el PDF. La prueba simula una galería móvil, no una cámara física.
+
+La portada añade una opción de instalación nativa si el navegador emite beforeinstallprompt; en otros casos se muestran instrucciones. La PWA usa HTTPS y manifiesto con accesos directos. No se añade service worker de caché para evitar conflictos con el original de aislamiento; no se promete uso sin conexión. Validar en Android, iOS y escritorio. Cambios pendientes de CI.

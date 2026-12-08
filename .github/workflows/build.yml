@@ -20,6 +20,8 @@ jobs:
           node --check scripts/studio-safety.mjs
           node --check scripts/conversion.mjs
           node --check scripts/security.mjs
+          node --check scripts/mobile.mjs
+          node --check tests/scan.mjs
           node --check tests/conversion.mjs
           node --check scripts/icons.mjs
           node --check tests/browser.mjs
@@ -46,6 +48,8 @@ jobs:
           tests/node_modules/.bin/playwright install --with-deps chromium
       - name: Browser functional tests
         run: node tests/browser.mjs
+      - name: Scanner mobile tests
+        run: node tests/scan.mjs
       - name: Word round-trip conversion tests
         run: node tests/conversion.mjs
       - name: Upload screenshots

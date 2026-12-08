@@ -1,0 +1,30 @@
+import {chromium} from 'playwright';
+import {PDFDocument} from 'pdf-lib';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const browser=await chromium.launch();
+const base=process.env.TEST_URL||'http://127.0.0.1:8080';
+const output=process.env.SCREENSHOT_DIR||'screenshots';
+await fs.mkdir(output,{recursive:true});
+try{
+ const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,acceptDownloads:true});
+ await page.goto(base+'/es/scan/');
+ await page.getByRole('heading',{name:'Escáner documental'}).waitFor();
+ const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=300;c.height=500;const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,300,500);ctx.fillStyle='black';ctx.font='20px sans-serif';ctx.fillText('PDF360 PRUEBA',20,100);return c.toDataURL('image/png').split(',')[1]});
+ const buffer=Buffer.from(png,'base64');
+ await page.getByTestId('scan-gallery').setInputFiles([{name:'1.png',mimeType:'image/png',buffer},{name:'2.png',mimeType:'image/png',buffer}]);
+ await page.getByText('2 páginas',{exact:true}).waitFor();
+ assert.equal(await page.getByTestId('scan-page').count(),2);
+ await page.getByRole('button',{name:'Girar página 1',exact:true}).click();
+ await page.getByRole('button',{name:'Bajar página 1',exact:true}).click();
+ await page.screenshot({path:output+'/08-escaner-movil.png',fullPage:true});
+ const pending=page.waitForEvent('download');
+ await page.getByTestId('scan-save').click();
+ const pdf=await PDFDocument.load(await fs.readFile(await (await pending).path()));
+ assert.equal(pdf.getPageCount(),2);
+ assert.ok(pdf.getPage(0).getHeight()>pdf.getPage(0).getWidth());
+ assert.ok(pdf.getPage(1).getWidth()>pdf.getPage(1).getHeight());
+ await page.getByRole('button',{name:'Eliminar página 1',exact:true}).click();
+ assert.equal(await page.getByTestId('scan-page').count(),1);
+ console.log('Scanner gallery, ordering, rotation and PDF export passed');
+}finally{await browser.close();}

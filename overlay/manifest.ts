@@ -14,6 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {name:'Editor PDF',url:'/es/studio/'},
+      {name:'Escanear documento',url:'/es/scan/'},
       {name:'Unir PDF',url:'/es/tools/merge-pdf/'},
       {name:'Dividir PDF',url:'/es/tools/split-pdf/'},
       {name:'Comprimir PDF',url:'/es/tools/compress-pdf/'},
