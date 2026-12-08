@@ -21,7 +21,7 @@ async function download(){
 }
 async function convert(id,name,buffer,mimeType){
  await page.goto(base+'/es/tools/'+id+'/',{waitUntil:'domcontentloaded'});
- await page.locator('input[type=file]').first().setInputFiles({name,buffer:Buffer.from(buffer),mimeType});
+ await page.locator('input[type=file][data-pdf360-ready=true]').first().setInputFiles({name,buffer:Buffer.from(buffer),mimeType});
  await page.getByTestId('pdf360-convert-'+id).click({timeout:120000});
  const bytes=await download();
  await page.screenshot({path:output+'/'+id+'.png',fullPage:true});
@@ -57,7 +57,7 @@ try{
  if(kind==='ocr'){
   await page.goto(base+'/es/tools/ocr-pdf/',{waitUntil:'domcontentloaded'});
   const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=1500;c.height=700;const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='black';ctx.font='60px sans-serif';ctx.fillText('FACTURA DE SERVICIOS',80,160);ctx.fillText('Información económica',80,280);ctx.fillText('TOTAL 1284 EUROS',80,400);return c.toDataURL('image/png').split(',')[1]});
-  await page.locator('input[type=file]').first().setInputFiles({name:'factura.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+  await page.locator('input[type=file][data-pdf360-ready=true]').first().setInputFiles({name:'factura.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
   await page.getByTestId('pdf360-ocr-format').selectOption('text');
   await page.getByTestId('pdf360-start-ocr').click();
   const text=(await download()).toString('utf8');

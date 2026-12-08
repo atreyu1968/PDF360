@@ -1,5 +1,5 @@
 import fs from 'node:fs';import path from 'node:path';const root=process.argv[2];if(!root)throw Error('Missing root');
-for(const [file,route] of [['ImportPage.tsx','import'],['DrivePage.tsx','drive']]){const dest=path.join(root,'src/app/[locale]',route,'page.tsx');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(new URL('../overlay/'+file,import.meta.url),dest);}
+for(const [file,route] of [['ImportPage.tsx','import'],['DrivePage.tsx','drive'],['DriveEditor.tsx','drive-editor']]){const dest=path.join(root,'src/app/[locale]',route,'page.tsx');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(new URL('../overlay/'+file,import.meta.url),dest);}
 const p=path.join(root,'nginx.conf');let s=fs.readFileSync(p,'utf8');const anchor='    # 404 Page';if(!s.includes(anchor))throw Error('Missing nginx anchor');s=s.replace(anchor,`    # Google OAuth popup on dedicated page only; no WASM editor here.
     location = /es/drive/ {
         try_files /es/drive/index.html =404;
@@ -12,3 +12,11 @@ const p=path.join(root,'nginx.conf');let s=fs.readFileSync(p,'utf8');const ancho
         add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
     }
     # 404 Page`);fs.writeFileSync(p,s);
+
+const studio=path.join(root,'src/components/studio/PDFStudio.tsx');let st=fs.readFileSync(studio,'utf8');
+const rep=(a,b)=>{if(!st.includes(a))throw Error('Missing Studio return-copy anchor: '+a);st=st.replace(a,b);};
+rep('  initialFile?: File | null;','  initialFile?: File | null;\n  onReturnCopy?: (blob: Blob, name: string) => void;');
+rep('  initialFile = null,','  initialFile = null,\n  onReturnCopy,');
+rep('{/* Split Export Button */}',`{onReturnCopy && currentBlob && file && <Button variant="secondary" size="sm" onClick={()=>{try{onReturnCopy(currentBlob,file.name);notify('success','Copia enviada al panel de Drive. Confirma allí el guardado.');}catch(e){notify('error',e instanceof Error?e.message:'No se pudo devolver la copia');}}}>Devolver copia a Drive</Button>}
+              {/* Split Export Button */}`);
+fs.writeFileSync(studio,st);

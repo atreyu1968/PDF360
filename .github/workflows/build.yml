@@ -31,6 +31,7 @@ jobs:
           node --check tests/browser.mjs
           sh -n scripts/smoke.sh
           node --check scripts/integrations.mjs
+          node --check tests/drive-bridge.mjs
           for f in extensions/chrome/*.js; do node --input-type=module --check < "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('extensions/chrome/manifest.json'))"
           sh -n tests/docker-integration.sh
@@ -77,6 +78,9 @@ jobs:
       - name: Advanced ocr functional test
         if: ${{ !cancelled() && steps.browserdeps.outcome == 'success' }}
         run: node tests/office-ocr.mjs ocr
+      - name: Drive editor local transfer tests
+        if: ${{ !cancelled() && steps.browserdeps.outcome == 'success' }}
+        run: node tests/drive-bridge.mjs
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

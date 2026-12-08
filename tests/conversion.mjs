@@ -31,13 +31,13 @@ try {
    return fs.readFile(await (await pending).path());
  }
  await page.goto(base+'/es/tools/word-to-pdf/',{waitUntil:'domcontentloaded'});
- await page.locator('input[type=file]').first().setInputFiles({name:'prueba.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:await zip.generateAsync({type:'nodebuffer'})});
+ await page.locator('input[type=file][data-pdf360-ready=true]').first().setInputFiles({name:'prueba.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:await zip.generateAsync({type:'nodebuffer'})});
  await page.getByTestId('pdf360-convert-word-to-pdf').click({timeout:120000});
  const pdfBytes=await download();
  assert.equal((await PDFDocument.load(pdfBytes)).getPageCount(),1);
  await page.screenshot({path:output+'/06-word-a-pdf.png',fullPage:true});
  await page.goto(base+'/es/tools/pdf-to-docx/',{waitUntil:'domcontentloaded'});
- await page.locator('input[type=file]').first().setInputFiles({name:'prueba.pdf',mimeType:'application/pdf',buffer:pdfBytes});
+ await page.locator('input[type=file][data-pdf360-ready=true]').first().setInputFiles({name:'prueba.pdf',mimeType:'application/pdf',buffer:pdfBytes});
  await page.getByTestId('pdf360-convert-pdf-to-docx').click();
  const docx=await JSZip.loadAsync(await download());
  const xml=await docx.file('word/document.xml').async('string');

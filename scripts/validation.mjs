@@ -12,3 +12,10 @@ for(const [id,file] of [
  if(!s.includes('onClick={handleConvert}'))throw Error('Missing conversion button '+id);
  fs.writeFileSync(p,s.replace('onClick={handleConvert}','data-testid="pdf360-convert-'+id+'" onClick={handleConvert}'));
 }
+
+const uploader=path.join(root,'src/components/tools/FileUploader.tsx');
+let u=fs.readFileSync(uploader,'utf8');
+if(!u.includes('const [isDragging, setIsDragging] = useState(false);')||!u.includes('type="file"'))throw Error('Missing uploader hydration anchor');
+u=u.replace('const [isDragging, setIsDragging] = useState(false);','const [isDragging, setIsDragging] = useState(false);\n  const [pdf360Ready,setPdf360Ready]=useState(false);\n  useEffect(()=>setPdf360Ready(true),[]);');
+u=u.replace('type="file"','type="file"\n        data-pdf360-ready={pdf360Ready ? "true" : "false"}');
+fs.writeFileSync(uploader,u);
