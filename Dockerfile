@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 FROM node:22-alpine AS builder
-RUN apk add --no-cache git
+RUN apk add --no-cache git zip unzip
 WORKDIR /app
 COPY UPSTREAM.lock /overlay/UPSTREAM.lock
 RUN git init . && git remote add origin https://github.com/PDFCraftTool/pdfcraft.git && git fetch --depth=1 origin "$(cat /overlay/UPSTREAM.lock)" && git checkout --detach FETCH_HEAD && test "$(git rev-parse HEAD)" = "$(cat /overlay/UPSTREAM.lock)"
@@ -12,6 +12,7 @@ ARG GOOGLE_PICKER_API_KEY=""
 ARG GOOGLE_CLOUD_PROJECT_NUMBER=""
 ENV DISABLE_UPDATE_CHECK=true DOCKER_BUILD=true BASE_PATH=""
 RUN node /overlay/scripts/brand.mjs /app "$SITE_URL" && node /overlay/scripts/dashboard.mjs /app && node /overlay/scripts/icons.mjs /app/public && node /overlay/scripts/studio.mjs /app && node /overlay/scripts/studio-safety.mjs /app && node /overlay/scripts/conversion.mjs /app && node /overlay/scripts/security.mjs /app && node /overlay/scripts/mobile.mjs /app && node /overlay/scripts/ai.mjs /app && node /overlay/scripts/validation.mjs /app && node /overlay/scripts/integrations.mjs /app && mkdir -p /source && tar --exclude=.git -czf /source/pdf360-source.tar.gz -C / app overlay
+RUN cd /overlay && sh scripts/package-extensions.sh && mkdir -p /app/public/addons && cp dist/*.zip dist/SHA256SUMS /app/public/addons/
 RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts
 RUN --mount=type=cache,target=/root/.npm --mount=type=cache,target=/app/.next/cache npm run build
 RUN test -s out/index.html && test -s out/es/index.html

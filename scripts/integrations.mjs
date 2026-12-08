@@ -1,6 +1,6 @@
 import {writeGoogleConfig} from './google-config.mjs';
 import fs from 'node:fs';import path from 'node:path';const root=process.argv[2];if(!root)throw Error('Missing root');
-for(const [file,route] of [['ImportPage.tsx','import'],['DrivePage.tsx','drive'],['DriveEditor.tsx','drive-editor']]){const dest=path.join(root,'src/app/[locale]',route,'page.tsx');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(new URL('../overlay/'+file,import.meta.url),dest);}
+for(const [file,route] of [['ImportPage.tsx','import'],['DrivePage.tsx','drive'],['DriveEditor.tsx','drive-editor'],['AddonsPage.tsx','addons'],['AddonPrivacy.tsx','addons/privacy']]){const dest=path.join(root,'src/app/[locale]',route,'page.tsx');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(new URL('../overlay/'+file,import.meta.url),dest);}
 const p=path.join(root,'nginx.conf');let s=fs.readFileSync(p,'utf8');const anchor='    # 404 Page';if(!s.includes(anchor))throw Error('Missing nginx anchor');s=s.replace(anchor,`    # Google OAuth popup on dedicated page only; no WASM editor here.
     location = /es/drive/ {
         try_files /es/drive/index.html =404;

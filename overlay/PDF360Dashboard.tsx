@@ -42,6 +42,7 @@ export default function PDF360Dashboard({localizedToolContent}:Props) {
           <Link href="/es/scan/" className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-4 py-3 text-white font-semibold hover:bg-white/10">Escanear documento</Link>
           <Link href="/es/ai/" className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-4 py-3 text-white font-semibold">PDF360 AI</Link>
           <a href="/es/drive/" className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-4 py-3 text-white font-semibold">Google Drive</a>
+          <Link href="/es/addons/" className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-4 py-3 text-white font-semibold">Complementos</Link>
           <InstallPDF360/>
         </div>
       </section>

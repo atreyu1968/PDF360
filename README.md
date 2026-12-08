@@ -71,3 +71,7 @@ El objetivo es procesar documentos en el navegador cuando sea posible. El compor
 - [Manual de usuario en castellano](docs/USER.md).
 - [Registro de aceptación y seguridad](docs/RELEASE-CHECKLIST.md).
 - [Capturas reales de la ejecución satisfactoria v0.8.0](https://github.com/atreyu1968/PDF360/actions/runs/48175793140/artifacts/16224022733) (ZIP de GitHub Actions sujeto a caducidad y acceso).
+
+## Complementos (rama integrations-v1.1)
+
+[Integraciones](docs/INTEGRATIONS.md) · [Google Cloud](docs/GOOGLE-CLOUD.md) · [Fichas de distribución](docs/STORE-LISTINGS.md). Centro local de descargas: `/es/addons/`. Paquetes generados con la imagen Docker, pendientes de validación de la revisión completa.

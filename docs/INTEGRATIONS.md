@@ -40,3 +40,7 @@ El workflow PDF360 extension packages construye dos ZIP (Chrome/Edge y Google Dr
 ## Prueba de la extensión 0.2.1
 
 La prueba `tests/chrome-extension.mjs` inicia Chromium con un perfil temporal y la extensión descomprimida, utiliza un proxy HTTPS local con certificado efímero, comprueba el rechazo de un archivo inválido y abre y exporta un PDF de dos páginas. En una copia temporal del manifiesto se concede exclusivamente el permiso de origen de loopback para evitar una ventana nativa de autorización no automatizable. El paquete distribuido conserva permisos opcionales. No valida el diálogo real de permisos ni Microsoft Edge ni enlaces externos autenticados. Las capturas se incorporan al artefacto de CI. No se utilizan cuentas ni documentos reales. Se precarga el origen configurado antes de solicitar permiso en el clic para evitar perder la activación del usuario.
+
+## Centro de complementos
+
+La página /es/addons/ ofrece ZIP generados dentro de la compilación Docker, sumas SHA-256, instrucciones y /es/addons/privacy/ con información técnica de privacidad. [Borradores de fichas de tienda](STORE-LISTINGS.md). La política legal y las declaraciones de las tiendas requieren validación del responsable de la instalación. No se han enviado fichas a revisión.
