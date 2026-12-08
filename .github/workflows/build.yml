@@ -1,7 +1,7 @@
 name: PDF360 build and smoke checks
 on:
   push:
-    branches: [main]
+    branches: [main, integrations-v1.1]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -30,6 +30,9 @@ jobs:
           node --check scripts/icons.mjs
           node --check tests/browser.mjs
           sh -n scripts/smoke.sh
+          node --check scripts/integrations.mjs
+          for f in extensions/chrome/*.js; do node --input-type=module --check < "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('extensions/chrome/manifest.json'))"
           sh -n tests/docker-integration.sh
       - name: Build image
         run: docker build -t pdf360:ci .
