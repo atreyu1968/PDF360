@@ -9,4 +9,15 @@ let s=fs.readFileSync(p,'utf8');
 if(!s.includes("apple: '/favicon.svg'"))throw Error('Missing apple icon anchor');
 s=s.replace("apple: '/favicon.svg'","apple: '/pdf360-192.png'");
 fs.writeFileSync(p,s);
-console.log('Mobile scanner and install UI applied');
+const drawer=path.join(root,'src/components/studio/StudioToolDrawer.tsx');
+let d=fs.readFileSync(drawer,'utf8');
+for(const [a,b] of [
+ ['onClick={() => setRotateMode(\'preset\')}','data-testid="studio-rotate-preset" onClick={() => setRotateMode(\'preset\')}'],
+ ['onClick={() => setRotateAngle(item.deg)}','data-testid={\`studio-rotate-\${item.deg}\`} onClick={() => setRotateAngle(item.deg)}'],
+ ['onSubmit={handleSubmit}','data-testid="studio-tool-form" onSubmit={handleSubmit}']
+]){
+ if(!d.includes(a))throw Error('Missing rotation control anchor: '+a);
+ d=d.replace(a,b);
+}
+fs.writeFileSync(drawer,d);
+console.log('Mobile scanner, install UI and Studio test controls applied');

@@ -40,8 +40,9 @@ try {
  const railSearch=page.getByTestId('studio-tool-search');
  await railSearch.fill('rotate-pdf');
  await page.getByTestId('tool-item-rotate-pdf').first().click();
- await page.getByRole('button',{name:'90° a la derecha',exact:true}).click();
- await page.getByRole('button',{name:'Aplicar cambios',exact:true}).click();
+ await page.getByTestId('studio-rotate-preset').click();
+ await page.getByTestId('studio-rotate-90').click();
+ await page.getByTestId('studio-tool-form').locator('button[type=submit]').click();
  await undo.waitFor();
  await page.waitForFunction(()=>!document.querySelector('button[aria-label="Deshacer"]')?.disabled,{},{timeout:90000});
  const save=async()=>{
@@ -65,4 +66,10 @@ try {
  await mobile.screenshot({path:output+'/04-movil.png',fullPage:true});
  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile dashboard has horizontal overflow');
  console.log('Dashboard, browser PDF rendering/export and mobile smoke tests passed.');
+} catch(error) {
+ for(const [i,p] of browser.contexts().flatMap(c=>c.pages()).entries()){
+  await p.screenshot({path:output+'/error-studio-'+i+'.png',fullPage:true}).catch(()=>{});
+  await fs.writeFile(output+'/error-studio-'+i+'.txt',await p.locator('body').innerText().catch(()=>''));
+ }
+ throw error;
 } finally { await browser.close(); }

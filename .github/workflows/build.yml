@@ -37,20 +37,26 @@ jobs:
           done
           exit 1
       - name: HTTP smoke tests
+        id: http
         run: sh scripts/smoke.sh
       - name: Test PDF processors
         run: |
           docker build --target builder -t pdf360:builder .
           docker run --rm pdf360:builder npm test -- src/__tests__/lib/pdf/merge.test.ts src/__tests__/lib/pdf/split.test.ts src/__tests__/lib/pdf/ocr.test.ts src/__tests__/lib/pdf/remote-sign.test.ts src/__tests__/lib/pdf/signature-protection.test.ts src/__tests__/lib/pdf/redact.test.ts src/__tests__/lib/pdf/find-and-redact.test.ts
       - name: Install browser test dependencies
+        id: browserdeps
+        if: success() || (failure() && steps.http.outcome == 'success')
         run: |
           npm install --prefix tests --no-audit --no-fund playwright@1.56.1 pdf-lib@1.17.1 jszip@3.10.1
           tests/node_modules/.bin/playwright install --with-deps chromium
       - name: Browser functional tests
+        if: ${{ !cancelled() && steps.browserdeps.outcome == 'success' }}
         run: node tests/browser.mjs
       - name: Scanner mobile tests
+        if: ${{ !cancelled() && steps.browserdeps.outcome == 'success' }}
         run: node tests/scan.mjs
       - name: Word round-trip conversion tests
+        if: ${{ !cancelled() && steps.browserdeps.outcome == 'success' }}
         run: node tests/conversion.mjs
       - name: Upload screenshots
         if: always()
