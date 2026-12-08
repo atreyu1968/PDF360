@@ -1,0 +1,9 @@
+services:
+  pdf360:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-https://pdf360.redfp360.net}
+    restart: unless-stopped
+    expose:
+      - "80"
