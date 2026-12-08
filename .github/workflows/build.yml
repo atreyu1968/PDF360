@@ -16,6 +16,9 @@ jobs:
         run: |
           node --check scripts/brand.mjs
           node --check scripts/dashboard.mjs
+          node --check scripts/studio.mjs
+          node --check scripts/icons.mjs
+          node --check tests/browser.mjs
           sh -n scripts/smoke.sh
       - name: Build image
         run: docker build -t pdf360:ci .
@@ -29,6 +32,23 @@ jobs:
           exit 1
       - name: HTTP smoke tests
         run: sh scripts/smoke.sh
+      - name: Test PDF processors
+        run: |
+          docker build --target builder -t pdf360:builder .
+          docker run --rm pdf360:builder npm test -- src/__tests__/lib/pdf/merge.test.ts src/__tests__/lib/pdf/split.test.ts
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix tests --no-audit --no-fund playwright@1.56.1 pdf-lib@1.17.1
+          tests/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser functional tests
+        run: node tests/browser.mjs
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf360-browser-screenshots
+          path: screenshots/
+          if-no-files-found: warn
       - name: Container logs
         if: always()
         run: docker logs pdf360-ci || true
