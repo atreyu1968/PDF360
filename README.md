@@ -1,4 +1,4 @@
-# PDF360
+# PDF360 Desktop\n\nEdición nativa de PDF360 basada en PDFCraft/Tauri. [Guía de escritorio](docs/DESKTOP.md) · [Compilaciones Windows](https://github.com/atreyu1968/PDF360/actions/workflows/desktop.yml). Primera compilación de prueba pendiente.\n\n# PDF360
 
 Herramientas PDF profesionales para uso personal, educativo y profesional. Proyecto web autohospedado, en castellano.
 

@@ -1,0 +1,110 @@
+name: PDF360 Desktop Windows
+on:
+  push:
+    branches: [desktop-v1.0]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      TAURI_ENV: "true"
+      DISABLE_UPDATE_CHECK: "true"
+      APP_VERSION: "0.1.0-desktop"
+      CARGO_NET_RETRY: "5"
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_REGISTRIES_CRATES_IO_PROTOCOL: sparse
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Fetch pinned native engine and apply overlays
+        shell: bash
+        run: |
+          set -eu
+          git config --global core.longpaths true
+          mkdir engine
+          git -C engine init
+          git -C engine remote add origin https://github.com/PDFCraftTool/pdfcraft.git
+          git -C engine fetch --depth=1 origin "$(cat UPSTREAM.lock)"
+          git -C engine checkout --detach FETCH_HEAD
+          test "$(git -C engine rev-parse HEAD)" = "$(cat UPSTREAM.lock)"
+          node scripts/brand.mjs engine https://pdf360.redfp360.net
+          for script in dashboard icons studio studio-safety conversion security mobile ai validation; do
+            if [ "$script" = icons ]; then node scripts/icons.mjs engine/public; else node "scripts/$script.mjs" engine; fi
+          done
+          node scripts/desktop.mjs engine
+          mkdir -p desktop-dist
+          tar --exclude=.git -czf desktop-dist/PDF360-Desktop-source.tar.gz engine
+      - name: Install dependencies and desktop icons
+        working-directory: engine
+        shell: bash
+        run: |
+          npm ci
+          npx tauri icon public/pdf360-512.png
+      - name: Build local frontend
+        working-directory: engine
+        shell: bash
+        run: |
+          npm run build
+          test -s out/es/index.html
+          test -s out/libreoffice-wasm/soffice.wasm.bin
+          test -s out/libreoffice-wasm/soffice.data.bin
+      - name: Compile native executable and installers
+        working-directory: engine
+        shell: bash
+        run: npx tauri build --ci --bundles nsis,msi --config src-tauri/tauri.ci.conf.json
+      - name: Check desktop startup and Spanish local frontend
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path engine/src-tauri/target/release/pdfcraft.exe
+          $process = Start-Process -FilePath $exe -PassThru
+          try {
+            $ok = $false
+            for ($i=0; $i -lt 90; $i++) {
+              Start-Sleep -Seconds 1
+              $process.Refresh()
+              if ($process.HasExited) { throw "Desktop executable terminated unexpectedly" }
+              if ($process.MainWindowTitle -notlike '*PDF360*') { continue }
+              foreach ($port in 9527..9536) {
+                try {
+                  $res = Invoke-WebRequest -Uri "http://127.0.0.1:$port/es/" -TimeoutSec 2
+                  if ($res.StatusCode -eq 200 -and $res.Content -match 'Tus PDF, en un solo lugar') { $ok = $true; break }
+                } catch {}
+              }
+              if ($ok) { break }
+            }
+            if (-not $ok) { throw "Desktop window or local Spanish UI not verified" }
+            Write-Host "PDF360 desktop startup verified"
+          } finally {
+            if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
+          }
+      - name: Package installers and portable edition
+        shell: pwsh
+        run: |
+          $bundle = 'engine/src-tauri/target/release/bundle'
+          $nsis = @(Get-ChildItem "$bundle/nsis" -Filter *.exe)
+          $msi = @(Get-ChildItem "$bundle/msi" -Filter *.msi)
+          if ($nsis.Count -ne 1 -or $msi.Count -ne 1) { throw 'Expected one EXE and one MSI installer' }
+          Copy-Item $nsis[0].FullName desktop-dist/PDF360-Windows-x64-Setup.exe
+          Copy-Item $msi[0].FullName desktop-dist/PDF360-Windows-x64.msi
+          New-Item -ItemType Directory -Force portable | Out-Null
+          Copy-Item engine/src-tauri/target/release/pdfcraft.exe portable/PDF360-Portable.exe
+          Set-Content portable/portable.txt 'Perfil WebView2 local en data/. Requiere Microsoft Edge WebView2 Runtime.'
+          Copy-Item docs/DESKTOP.md portable/LEEME.md
+          Copy-Item engine/LICENSE portable/LICENSE.txt
+          Compress-Archive -Path portable/* -DestinationPath desktop-dist/PDF360-Windows-x64-Portable.zip
+          Copy-Item engine/LICENSE desktop-dist/LICENSE.txt
+          Get-ChildItem desktop-dist -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content desktop-dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PDF360-Desktop-Windows-x64
+          path: desktop-dist/
+          if-no-files-found: error
