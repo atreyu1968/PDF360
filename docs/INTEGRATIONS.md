@@ -36,3 +36,7 @@ Referencias: https://developers.google.com/workspace/add-ons/drive/building-driv
 ## Paquetes independientes
 
 El workflow PDF360 extension packages construye dos ZIP (Chrome/Edge y Google Drive) y SHA256SUMS. Descárguelos desde el apartado Actions de esta rama. También pueden generarse con `sh scripts/package-extensions.sh` (zip, unzip y sha256sum). Los paquetes no están firmados ni publicados en las tiendas. [Configuración de Google Cloud](GOOGLE-CLOUD.md).
+
+## Prueba de la extensión 0.2.1
+
+La prueba `tests/chrome-extension.mjs` inicia Chromium con un perfil temporal y la extensión descomprimida, utiliza un proxy HTTPS local con certificado efímero, comprueba el rechazo de un archivo inválido y abre y exporta un PDF de dos páginas. En una copia temporal del manifiesto se concede exclusivamente el permiso de origen de loopback para evitar una ventana nativa de autorización no automatizable. El paquete distribuido conserva permisos opcionales. No valida el diálogo real de permisos ni Microsoft Edge ni enlaces externos autenticados. Las capturas se incorporan al artefacto de CI. No se utilizan cuentas ni documentos reales. Se precarga el origen configurado antes de solicitar permiso en el clic para evitar perder la activación del usuario.

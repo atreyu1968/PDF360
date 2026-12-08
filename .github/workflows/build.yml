@@ -32,6 +32,7 @@ jobs:
           sh -n scripts/smoke.sh
           node --check scripts/integrations.mjs
           node --check tests/drive-bridge.mjs
+          node --check tests/chrome-extension.mjs
           for f in extensions/chrome/*.js; do node --input-type=module --check < "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('extensions/chrome/manifest.json'))"
           sh -n tests/docker-integration.sh
@@ -81,6 +82,9 @@ jobs:
       - name: Drive editor local transfer tests
         if: ${{ !cancelled() && steps.browserdeps.outcome == 'success' }}
         run: node tests/drive-bridge.mjs
+      - name: Chromium MV3 extension import tests
+        if: ${{ !cancelled() && steps.browserdeps.outcome == 'success' }}
+        run: node tests/chrome-extension.mjs
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
