@@ -42,3 +42,16 @@ edit('src/app/[locale]/PDF360Dashboard.tsx',s=>s.replace('desde el navegador.','
 edit('src/components/layout/Footer.tsx',s=>s.replace('href="/pdf360-source.tar.gz"','href="https://github.com/atreyu1968/PDF360/tree/desktop-v1.0"'));
 fs.copyFileSync(path.join(root,'LICENSE'),path.join(root,'public/LICENSE.txt'));
 console.log('Native PDF360 desktop overlay prepared');
+
+edit('src/lib/pdf/processors/ocr.ts',s=>replace(s,"    this.tesseractWorker = await Tesseract.createWorker(langString, 1, {",`    const nativeLocal = typeof window !== 'undefined' && ('__TAURI__' in window || '__TAURI_INTERNALS__' in window);
+    if (nativeLocal && languages.some(lang => lang !== 'spa' && lang !== 'eng')) {
+      throw new Error('PDF360 Desktop incluye OCR local en español e inglés. Selecciona esos idiomas.');
+    }
+    const localAssets = nativeLocal ? {
+      workerPath: window.location.origin + '/pdf360-ocr/worker.min.js',
+      corePath: window.location.origin + '/pdf360-ocr/',
+      langPath: window.location.origin + '/pdf360-ocr/',
+      workerBlobURL: false
+    } : {};
+    this.tesseractWorker = await Tesseract.createWorker(langString, 1, {
+      ...localAssets,`));

@@ -22,3 +22,6 @@ Rama desktop-v1.0; consultar .github/workflows/desktop.yml. Windows runner, Node
 
 ## Incidencia de compilación Windows
 La primera ejecución (48181517546) falló antes de compilar por un anclaje de texto no encontrado al aplicar el escritorio. Se desactiva autocrlf en la descarga del motor y se normalizan los archivos de texto a LF antes de aplicar las capas. Esta hipótesis se comprobará en la siguiente ejecución; no se han generado binarios todavía.
+
+## OCR local
+La siguiente revisión incorpora el worker y los binarios WASM de Tesseract desde las dependencias fijadas, y modelos spa/eng de los paquetes 1.0.0 de @tesseract.js-data. Los archivos se descargan durante la compilación, no durante el uso de esos idiomas en Desktop. Otros idiomas se rechazan con un mensaje explícito en el procesador nativo. Se exige presencia de worker y modelos en el frontend generado. Falta validar reconocimiento real con la red externa deshabilitada; la inclusión de recursos no acredita funcionamiento offline completo. No se cancela la compilación anterior en curso.

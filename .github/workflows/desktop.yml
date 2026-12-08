@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: desktop-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   windows:
     runs-on: windows-2022
@@ -51,6 +51,7 @@ jobs:
         shell: bash
         run: |
           npm ci
+          node ../scripts/desktop-ocr.mjs .
           npx tauri icon public/pdf360-512.png
       - name: Build local frontend
         working-directory: engine
@@ -60,6 +61,9 @@ jobs:
           test -s out/es/index.html
           test -s out/libreoffice-wasm/soffice.wasm.bin
           test -s out/libreoffice-wasm/soffice.data.bin
+          test -s out/pdf360-ocr/worker.min.js
+          test -s out/pdf360-ocr/spa.traineddata.gz
+          test -s out/pdf360-ocr/eng.traineddata.gz
       - name: Compile native executable and installers
         working-directory: engine
         shell: bash
