@@ -65,3 +65,9 @@ Consultar [manual de despliegue en Coolify y Docker](docs/DEPLOY.md). Puerto int
 PDF360 se basa en PDFCraft Tool, AGPL-3.0. Se conservan sus avisos y licencia; las modificaciones derivadas se ofrecen bajo AGPL-3.0. La imagen propuesta incluye la fuente correspondiente del motor modificado y la capa de construcción en /pdf360-source.tar.gz y la licencia en /LICENSE.txt. Revisar las licencias de componentes adicionales antes de distribuir. PDF360 no es el proyecto oficial PDFCraft ni está afiliado a sus autores.
 
 El objetivo es procesar documentos en el navegador cuando sea posible. El comportamiento efectivo de red, almacenamiento y seguridad debe verificarse antes de utilizar documentos sensibles.
+
+## Manual de usuario y capturas reales
+
+- [Manual de usuario en castellano](docs/USER.md).
+- [Registro de aceptación y seguridad](docs/RELEASE-CHECKLIST.md).
+- [Capturas reales de la ejecución satisfactoria v0.8.0](https://github.com/atreyu1968/PDF360/actions/runs/48175793140/artifacts/16224022733) (ZIP de GitHub Actions sujeto a caducidad y acceso).
