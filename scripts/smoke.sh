@@ -3,7 +3,7 @@ set -eu
 base="${1:-http://127.0.0.1:8080}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-for route in /es/ /es/studio/ /es/tools/ /es/tools/merge-pdf/ /es/tools/split-pdf/ /es/tools/compress-pdf/ /es/workflow/ /favicon.svg /manifest.webmanifest /LICENSE.txt; do
+for route in /es/ /es/studio/ /es/tools/ /es/tools/merge-pdf/ /es/tools/split-pdf/ /es/tools/compress-pdf/ /es/workflow/ /favicon.svg /manifest.webmanifest /pdf360-192.png /pdf360-512.png /LICENSE.txt; do
   curl -fsS --max-time 30 "$base$route" -o "$tmp/response"
   test -s "$tmp/response"
   printf 'OK %s\n' "$route"

@@ -8,7 +8,7 @@ COPY . /overlay/
 ARG SITE_URL=https://pdf360.redfp360.net
 ARG APP_VERSION=0.2.0
 ENV DISABLE_UPDATE_CHECK=true DOCKER_BUILD=true BASE_PATH=""
-RUN node /overlay/scripts/brand.mjs /app "$SITE_URL" && node /overlay/scripts/dashboard.mjs /app && mkdir -p /source && tar --exclude=.git -czf /source/pdf360-source.tar.gz -C / app overlay
+RUN node /overlay/scripts/brand.mjs /app "$SITE_URL" && node /overlay/scripts/dashboard.mjs /app && node /overlay/scripts/icons.mjs /app/public && mkdir -p /source && tar --exclude=.git -czf /source/pdf360-source.tar.gz -C / app overlay
 RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts
 RUN --mount=type=cache,target=/root/.npm --mount=type=cache,target=/app/.next/cache npm run build
 RUN test -s out/index.html && test -s out/es/index.html
