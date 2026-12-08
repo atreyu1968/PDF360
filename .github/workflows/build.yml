@@ -1,0 +1,37 @@
+name: PDF360 build and smoke checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate overlay scripts
+        run: |
+          node --check scripts/brand.mjs
+          node --check scripts/dashboard.mjs
+          sh -n scripts/smoke.sh
+      - name: Build image
+        run: docker build -t pdf360:ci .
+      - name: Start service
+        run: |
+          docker run -d --name pdf360-ci -p 127.0.0.1:8080:80 pdf360:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/es/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: HTTP smoke tests
+        run: sh scripts/smoke.sh
+      - name: Container logs
+        if: always()
+        run: docker logs pdf360-ci || true
+      - name: Cleanup
+        if: always()
+        run: docker rm -f pdf360-ci || true
