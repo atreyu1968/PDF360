@@ -1,0 +1,40 @@
+# Complete deployment for Coolify / Docker Compose.
+services:
+  pdf360:
+    image: pdf360:local
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-https://pdf360.redfp360.net}
+    restart: unless-stopped
+    expose:
+      - "80"
+    depends_on:
+      pdf360-ai:
+        condition: service_healthy
+  pdf360-ai:
+    image: pdf360-ai:local
+    build:
+      context: ./ai
+    restart: unless-stopped
+    environment:
+      ADMIN_TOKEN_SHA256: ${ADMIN_TOKEN_SHA256:?Configure el hash SHA256 de administracion}
+      ADMIN_CONFIG_PATH: /data/settings.json
+    volumes:
+      - pdf360-admin-data:/data
+    expose:
+      - "8787"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/status').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+volumes:
+  pdf360-admin-data:

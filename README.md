@@ -6,6 +6,10 @@ Herramientas PDF profesionales para uso personal, educativo y profesional. Proye
 
 Integración reproducible del motor [PDFCraft Tool](https://github.com/PDFCraftTool/pdfcraft), fijado en UPSTREAM.lock. El Dockerfile obtiene la revisión exacta y aplica una primera capa de marca PDF360, idioma español inicial, colores y favicon. No es aún una versión probada ni desplegada. El código original no se ha copiado íntegramente al repositorio.
 
+## Instalación completa en Coolify
+
+[Configuración unificada](compose.coolify.yaml) · [Guía paso a paso](docs/COOLIFY.md). Incluye panel de administración y el servicio opcional de IA, inicialmente deshabilitado. La integración Docker se prueba sin contactar al proveedor.
+
 ## Instalación
 
 Consultar [manual de despliegue en Coolify y Docker](docs/DEPLOY.md). Puerto interno 80. Dominio provisional: pdf360.redfp360.net. No precisa base de datos para esta fase.

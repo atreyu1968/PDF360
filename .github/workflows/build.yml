@@ -30,6 +30,7 @@ jobs:
           node --check scripts/icons.mjs
           node --check tests/browser.mjs
           sh -n scripts/smoke.sh
+          sh -n tests/docker-integration.sh
       - name: Build image
         run: docker build -t pdf360:ci .
       - name: Start service
@@ -43,6 +44,8 @@ jobs:
       - name: HTTP smoke tests
         id: http
         run: sh scripts/smoke.sh
+      - name: Full Docker deployment integration
+        run: sh tests/docker-integration.sh
       - name: Test PDF processors
         run: |
           docker build --target builder -t pdf360:builder .
