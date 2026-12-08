@@ -25,3 +25,15 @@ La primera ejecución (48181517546) falló antes de compilar por un anclaje de t
 
 ## OCR local
 La siguiente revisión incorpora el worker y los binarios WASM de Tesseract desde las dependencias fijadas, y modelos spa/eng de los paquetes 1.0.0 de @tesseract.js-data. Los archivos se descargan durante la compilación, no durante el uso de esos idiomas en Desktop. Otros idiomas se rechazan con un mensaje explícito en el procesador nativo. Se exige presencia de worker y modelos en el frontend generado. Falta validar reconocimiento real con la red externa deshabilitada; la inclusión de recursos no acredita funcionamiento offline completo. No se cancela la compilación anterior en curso.
+
+## Comprobación independiente de paquetes en Windows
+
+Una vez descargado y extraído el artefacto de una compilación satisfactoria, usar el script de este repositorio desde PowerShell:
+
+```powershell
+.\scripts\verify-desktop.ps1 -PackageDirectory 'C:\PDF360\descargas'
+```
+
+Comprueba los hashes de los cinco archivos requeridos, la cabecera PE del instalador, la cabecera MSI, las entradas del ZIP portable y el ejecutable x64. No instala ni ejecuta por defecto. Tras verificar la procedencia de los binarios, se puede añadir `-LaunchPortable` para comprobar una ejecución en carpeta temporal, ventana, servidor loopback del propio proceso y perfil local. No desactivar políticas de seguridad de Windows. Los hashes verifican integridad respecto del manifiesto, no autenticidad del editor. El script no se ha ejecutado aún en Windows; no sustituye pruebas de instalación, edición, OCR offline o impresión.
+
+La corrección de finales de línea ha superado la aplicación de overlays en 48181776307. La compilación de esa revisión y la que añade OCR local continúan sin resultado final al redactar esta nota.
