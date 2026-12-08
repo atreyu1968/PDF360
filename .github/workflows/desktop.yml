@@ -32,17 +32,20 @@ jobs:
           git config --global core.longpaths true
           mkdir engine
           git -C engine init
+          git -C engine config core.autocrlf false
+          git -C engine config core.eol lf
           git -C engine remote add origin https://github.com/PDFCraftTool/pdfcraft.git
           git -C engine fetch --depth=1 origin "$(cat UPSTREAM.lock)"
           git -C engine checkout --detach FETCH_HEAD
           test "$(git -C engine rev-parse HEAD)" = "$(cat UPSTREAM.lock)"
+          node scripts/normalize-desktop.mjs engine
           node scripts/brand.mjs engine https://pdf360.redfp360.net
           for script in dashboard icons studio studio-safety conversion security mobile ai validation; do
             if [ "$script" = icons ]; then node scripts/icons.mjs engine/public; else node "scripts/$script.mjs" engine; fi
           done
           node scripts/desktop.mjs engine
           mkdir -p desktop-dist
-          tar --exclude=.git -czf desktop-dist/PDF360-Desktop-source.tar.gz engine
+          tar --exclude=.git -czf desktop-dist/PDF360-Desktop-source.tar.gz engine scripts overlay UPSTREAM.lock .github/workflows/desktop.yml docs/DESKTOP.md
       - name: Install dependencies and desktop icons
         working-directory: engine
         shell: bash

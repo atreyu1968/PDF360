@@ -19,3 +19,6 @@ El workflow compila el frontend, comprueba los binarios WASM de Office, compila 
 
 ## Construcción
 Rama desktop-v1.0; consultar .github/workflows/desktop.yml. Windows runner, Node 22, Rust estable, toolchain MSVC y WebView2. El flujo obtiene la revisión exacta de PDFCraft y aplica las capas PDF360. Se conserva AGPL-3.0 y se distribuye el código fuente correspondiente.
+
+## Incidencia de compilación Windows
+La primera ejecución (48181517546) falló antes de compilar por un anclaje de texto no encontrado al aplicar el escritorio. Se desactiva autocrlf en la descarga del motor y se normalizan los archivos de texto a LF antes de aplicar las capas. Esta hipótesis se comprobará en la siguiente ejecución; no se han generado binarios todavía.
