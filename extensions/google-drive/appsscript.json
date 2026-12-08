@@ -1,0 +1,34 @@
+{
+  "timeZone": "Atlantic/Canary",
+  "exceptionLogging": "NONE",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/drive.addons.metadata.readonly"
+  ],
+  "addOns": {
+    "common": {
+      "name": "PDF360",
+      "logoUrl": "https://pdf360.redfp360.net/pdf360-192.png",
+      "layoutProperties": {
+        "primaryColor": "#163453",
+        "secondaryColor": "#dc4545"
+      },
+      "openLinkUrlPrefixes": [
+        "https://pdf360.redfp360.net/"
+      ],
+      "homepageTrigger": {
+        "runFunction": "onDriveHomePageOpen",
+        "enabled": true
+      }
+    },
+    "drive": {
+      "homepageTrigger": {
+        "runFunction": "onDriveHomePageOpen",
+        "enabled": true
+      },
+      "onItemsSelectedTrigger": {
+        "runFunction": "onDriveItemsSelected"
+      }
+    }
+  }
+}

@@ -24,7 +24,7 @@ jobs:
           node --check scripts/ai.mjs
           node --check scripts/validation.mjs
           node --check tests/office-ocr.mjs
-          node --test tests/ai.test.mjs tests/admin.test.mjs
+          node --test tests/ai.test.mjs tests/admin.test.mjs tests/google-config.test.mjs
           node --check tests/scan.mjs
           node --check tests/conversion.mjs
           node --check scripts/icons.mjs
