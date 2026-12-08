@@ -2,7 +2,7 @@
 
 Herramientas PDF profesionales para uso personal, educativo y profesional. Proyecto web autohospedado, en castellano.
 
-## Estado: 0.2.0 preliminar
+## Estado: 0.3.0 preliminar
 
 Integración reproducible del motor [PDFCraft Tool](https://github.com/PDFCraftTool/pdfcraft), fijado en UPSTREAM.lock. El Dockerfile obtiene la revisión exacta y aplica una primera capa de marca PDF360, idioma español inicial, colores y favicon. No es aún una versión probada ni desplegada. El código original no se ha copiado íntegramente al repositorio.
 
@@ -10,9 +10,13 @@ Integración reproducible del motor [PDFCraft Tool](https://github.com/PDFCraftT
 
 Consultar [manual de despliegue en Coolify y Docker](docs/DEPLOY.md). Puerto interno 80. Dominio provisional: pdf360.redfp360.net. No precisa base de datos para esta fase.
 
+## Editor Studio
+
+[Adaptación y pruebas de Studio](docs/STUDIO.md). La versión 0.3.0 añade la traducción inicial de los controles y pruebas de importación, representación y exportación de un PDF de dos páginas en Chromium.
+
 ## Verificación
 
-[Pruebas y procedimiento](docs/TESTING.md) · [GitHub Actions](https://github.com/atreyu1968/PDF360/actions). La publicación del workflow no equivale a una compilación correcta.
+[Pruebas y procedimiento](docs/TESTING.md) · [GitHub Actions](https://github.com/atreyu1968/PDF360/actions). La compilación Docker y las comprobaciones HTTP de la revisión v0.2.0 b59bf530 finalizaron correctamente ([ejecución](https://github.com/atreyu1968/PDF360/actions/runs/48171023824)). Las nuevas pruebas de navegador y procesadores de v0.3.0 todavía deben finalizar correctamente.
 
 ## Hoja de ruta
 
