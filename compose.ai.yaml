@@ -1,0 +1,12 @@
+services:
+  pdf360-ai:
+    build: ./ai
+    restart: unless-stopped
+    expose:
+      - "8787"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 64

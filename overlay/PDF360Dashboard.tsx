@@ -40,6 +40,7 @@ export default function PDF360Dashboard({localizedToolContent}:Props) {
           <Link href="/es/studio/" className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-3 text-slate-900 font-semibold hover:bg-slate-100"><FileText size={18}/> Abrir editor Studio <ArrowRight size={16}/></Link>
           <Link href="/es/workflow/" className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-4 py-3 text-white font-semibold hover:bg-white/10"><Layers size={18}/> Flujos de trabajo</Link>
           <Link href="/es/scan/" className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-4 py-3 text-white font-semibold hover:bg-white/10">Escanear documento</Link>
+          <Link href="/es/ai/" className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-4 py-3 text-white font-semibold">PDF360 AI</Link>
           <InstallPDF360/>
         </div>
       </section>
