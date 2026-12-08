@@ -1,0 +1,9 @@
+services:
+  pdf360-ai:
+    environment:
+      ADMIN_TOKEN_SHA256: ${ADMIN_TOKEN_SHA256:?Configure el hash SHA256 de la credencial de administracion}
+      ADMIN_CONFIG_PATH: /data/settings.json
+    volumes:
+      - pdf360-admin-data:/data
+volumes:
+  pdf360-admin-data:

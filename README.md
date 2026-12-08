@@ -2,7 +2,7 @@
 
 Herramientas PDF profesionales para uso personal, educativo y profesional. Proyecto web autohospedado, en castellano.
 
-## Estado: 0.7.0 preliminar
+## Estado: 0.8.0 preliminar
 
 Integración reproducible del motor [PDFCraft Tool](https://github.com/PDFCraftTool/pdfcraft), fijado en UPSTREAM.lock. El Dockerfile obtiene la revisión exacta y aplica una primera capa de marca PDF360, idioma español inicial, colores y favicon. No es aún una versión probada ni desplegada. El código original no se ha copiado íntegramente al repositorio.
 
@@ -29,6 +29,10 @@ Consultar [manual de despliegue en Coolify y Docker](docs/DEPLOY.md). Puerto int
 ## PDF360 AI
 
 [Configuración y límites del asistente](docs/AI.md). Extracción local y prompts copiables sin clave; conector OpenAI opcional y deshabilitado en el despliegue base.
+
+## Administración
+
+[Configuración del panel privado](docs/ADMIN.md). Administración opcional con credencial propia y configuración persistente de límites de IA; sin almacenamiento documental.
 
 ## Verificación
 

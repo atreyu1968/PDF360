@@ -22,7 +22,7 @@ jobs:
           node --check scripts/security.mjs
           node --check scripts/mobile.mjs
           node --check scripts/ai.mjs
-          node --test tests/ai.test.mjs
+          node --test tests/ai.test.mjs tests/admin.test.mjs
           node --check tests/scan.mjs
           node --check tests/conversion.mjs
           node --check scripts/icons.mjs

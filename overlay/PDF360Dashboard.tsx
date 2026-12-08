@@ -60,6 +60,7 @@ export default function PDF360Dashboard({localizedToolContent}:Props) {
       </section>
       <aside className="mt-8 flex gap-3 rounded-xl border p-4 text-sm"><ShieldCheck size={22} className="shrink-0"/><p><strong>Privacidad:</strong> el motor está diseñado para procesar documentos localmente. La auditoría de red y almacenamiento de PDF360 sigue pendiente; evita documentos sensibles durante las pruebas.</p></aside>
     </main>
+    <div className="mx-auto w-full max-w-7xl px-4 py-2 text-sm"><Link href="/es/admin/" className="underline">Administración</Link></div>
     <Footer locale="es"/>
   </div>;
 }
